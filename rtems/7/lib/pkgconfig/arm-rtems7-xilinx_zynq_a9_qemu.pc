@@ -1,0 +1,26 @@
+#
+# pkg-config support file for RTEMS BSP arm/xilinx_zynq_a9_qemu
+#
+# Warning: This stuff is experimental and may be changed at any time.
+#
+
+prefix=/Users/mfmc6743/quick-start/rtems/7
+exec_prefix=${prefix}/arm-rtems7
+libdir=${exec_prefix}/xilinx_zynq_a9_qemu/lib
+includedir=${libdir}/include
+
+ABI_FLAGS=-march=armv7-a -mthumb -mfpu=neon -mfloat-abi=hard -mtune=cortex-a9
+RTEMS_ARCH=arm
+RTEMS_BSP=xilinx_zynq_a9_qemu
+RTEMS_BSP_BASE=xilinx_zynq_a9_qemu
+RTEMS_BSP_FAMILY=xilinx-zynq
+RTEMS_MAJOR=7
+RTEMS_MINOR=0
+RTEMS_REVISION=0
+
+Name: arm-rtems7-xilinx_zynq_a9_qemu
+Version: 7.0.0
+Description: RTEMS BSP arm/xilinx_zynq_a9_qemu
+Cflags: ${ABI_FLAGS} -isystem${includedir}
+Ldflags: ${ABI_FLAGS} -B${libdir} -qrtems -Wl,--gc-sections
+Libs: ${ABI_FLAGS} -B${libdir} -qrtems -Wl,--gc-sections

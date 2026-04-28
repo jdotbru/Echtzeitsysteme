@@ -1,0 +1,56 @@
+==============================================================================
+RTEMS Tools Project <users@rtems.org> Tue Apr 21 17:22:27 2026
+==============================================================================
+Report: devel/dtc-1.7.2-1.cfg
+------------------------------------------------------------------------------
+RTEMS Source Builder Repository Status
+ Remotes:
+   1: origin: https://gitlab.rtems.org/rtems/tools/rtems-source-builder.git
+ Status:
+  Clean
+ Head:
+  Commit: c282e2402dffd81a0bf03c1f72a05a51b7810517
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+Build Set: (1) devel/dtc-1.7.2-1.cfg
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+Build Set: (2) devel/dtc-1.7.2-1.cfg
+------------------------------------------------------------------------------
+Package: dtc-1.7.2-arm64-apple-darwin25.3.0-1
+ Config: devel/dtc-1.7.2-1.cfg
+ Summary:
+  Device Tree Compiler v1.7.2 for target arm-rtems7 on host arm64-apple-darwin25.3.0
+ URL:
+  https://www.devicetree.org/
+ Version:
+  1.7.2
+ Release:
+  1
+  Sources: 1
+    1: https://www.kernel.org/pub/software/utils/dtc/dtc-1.7.2.tar.xz
+       sha512: MPNhEXWlwpVWKC8/KJRwGlg364aWCNideMKAr0SLvDpbbIP1HCj5kYR8DrfEKqV1mbvDFDPxs7LI0WLLIWm5Hw==
+  Patches: 0
+ Preparation:
+  build_top=$(pwd)
+  %setup source dtc -q -n dtc-1.7.2
+  %setup patch dtc -p1
+  cd ${build_top}
+ Build:
+  build_top=$(pwd)
+  cd dtc-1.7.2
+  # Build and build flags means force build == host
+  # gcc is not ready to be compiled with -std=gnu99
+  LDFLAGS="${SB_HOST_LDFLAGS}"
+  LIBS="${SB_HOST_LIBS}"
+  CC=$(echo "/usr/bin/cc ${SB_CFLAGS}" | sed -e 's,-std=gnu99 ,,')
+  CXX=$(echo "/usr/bin/c++ ${SB_CXXFLAGS}" | sed -e 's,-std=gnu99 ,,')
+  CC_FOR_BUILD=${CC}
+  CXX_FOR_BUILD=${CXX}
+  export CC CXX CC_FOR_BUILD CXX_FOR_BUILD CFLAGS LDFLAGS LIBS
+  make PREFIX=/Users/mfmc6743/quick-start/rtems/7 WARNINGS=
+  cd ${build_top}
+ Install:
+  build_top=$(pwd)
+  rm -rf $SB_BUILD_ROOT
+  cd dtc-1.7.2
+  make DESTDIR=$SB_BUILD_ROOT PREFIX=/Users/mfmc6743/quick-start/rtems/7 WARNINGS= install
+  cd ${build_top}

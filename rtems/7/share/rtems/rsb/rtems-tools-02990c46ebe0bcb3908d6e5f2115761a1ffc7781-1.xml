@@ -1,0 +1,45 @@
+<RTEMSSourceBuilderReport>
+	<Git>
+		<Status>clean</Status>
+		<Commit>c282e2402dffd81a0bf03c1f72a05a51b7810517</Commit>
+	</Git>
+	<BuildSet name="tools/rtems-tools-7.cfg">
+		<BuildSet name="tools/rtems-tools-7.cfg">
+			<Package name="rtems-tools-02990c46ebe0bcb3908d6e5f2115761a1ffc7781-1">
+				<Config>tools/rtems-tools-7.cfg</Config>
+				<Summary>RTEMS Tools 02990c46ebe0bcb3908d6e5f2115761a1ffc7781 for host arm64-apple-darwin25.3.0</Summary>
+				<URL>http://www.rtems.org/</URL>
+				<Version>02990c46ebe0bcb3908d6e5f2115761a1ffc7781</Version>
+				<Release>1</Release>
+				<Source sha512="xyI4BdoM9sX9N3Yql8p2x3BQ1umeLmggJCczDVAf3/13wpXDKQVXSn3etuYXbMr2A209o4lurawbzh4kB9rTrQ==">https://gitlab.rtems.org/rtems/tools/rtems-tools/-/archive/02990c46ebe0bcb3908d6e5f2115761a1ffc7781/rtems-tools-02990c46ebe0bcb3908d6e5f2115761a1ffc7781.tar.bz2</Source>
+				<Preparation><![CDATA[
+build_top=$(pwd)
+rtems_tools_source=rtems-tools-02990c46ebe0bcb3908d6e5f2115761a1ffc7781
+source_dir_rtems_tools=${rtems_tools_source}
+%setup source rtems-tools -q -n ${rtems_tools_source}
+%setup patch rtems-tools -p1
+cd ${build_top}
+]]></Preparation>
+				<Build><![CDATA[
+build_top=$(pwd)
+if test "arm64-apple-darwin25.3.0" != "arm64-apple-darwin25.3.0" ; then
+RT_HOST="--host=arm64-apple-darwin25.3.0"
+else
+RT_HOST=
+fi
+cd ${source_dir_rtems_tools}
+./waf distclean configure ${RT_HOST} --prefix=/Users/mfmc6743/quick-start/rtems/7
+./waf
+cd ${build_top}
+]]></Build>
+				<Install><![CDATA[
+build_top=$(pwd)
+/bin/rm -rf $SB_BUILD_ROOT
+cd ${source_dir_rtems_tools}
+./waf --destdir=$SB_BUILD_ROOT install
+cd ${build_top}
+]]></Install>
+			</Package>
+		</BuildSet>
+	</BuildSet>
+</RTEMSSourceBuilderReport>

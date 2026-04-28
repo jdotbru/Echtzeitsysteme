@@ -1,0 +1,46 @@
+<RTEMSSourceBuilderReport>
+	<Git>
+		<Status>clean</Status>
+		<Commit>c282e2402dffd81a0bf03c1f72a05a51b7810517</Commit>
+	</Git>
+	<BuildSet name="devel/dtc-1.7.2-1.cfg">
+		<BuildSet name="devel/dtc-1.7.2-1.cfg">
+			<Package name="dtc-1.7.2-arm64-apple-darwin25.3.0-1">
+				<Config>devel/dtc-1.7.2-1.cfg</Config>
+				<Summary>Device Tree Compiler v1.7.2 for target arm-rtems7 on host arm64-apple-darwin25.3.0</Summary>
+				<URL>https://www.devicetree.org/</URL>
+				<Version>1.7.2</Version>
+				<Release>1</Release>
+				<Source sha512="MPNhEXWlwpVWKC8/KJRwGlg364aWCNideMKAr0SLvDpbbIP1HCj5kYR8DrfEKqV1mbvDFDPxs7LI0WLLIWm5Hw==">https://www.kernel.org/pub/software/utils/dtc/dtc-1.7.2.tar.xz</Source>
+				<Preparation><![CDATA[
+build_top=$(pwd)
+%setup source dtc -q -n dtc-1.7.2
+%setup patch dtc -p1
+cd ${build_top}
+]]></Preparation>
+				<Build><![CDATA[
+build_top=$(pwd)
+cd dtc-1.7.2
+# Build and build flags means force build == host
+# gcc is not ready to be compiled with -std=gnu99
+LDFLAGS="${SB_HOST_LDFLAGS}"
+LIBS="${SB_HOST_LIBS}"
+CC=$(echo "/usr/bin/cc ${SB_CFLAGS}" | sed -e 's,-std=gnu99 ,,')
+CXX=$(echo "/usr/bin/c++ ${SB_CXXFLAGS}" | sed -e 's,-std=gnu99 ,,')
+CC_FOR_BUILD=${CC}
+CXX_FOR_BUILD=${CXX}
+export CC CXX CC_FOR_BUILD CXX_FOR_BUILD CFLAGS LDFLAGS LIBS
+make PREFIX=/Users/mfmc6743/quick-start/rtems/7 WARNINGS=
+cd ${build_top}
+]]></Build>
+				<Install><![CDATA[
+build_top=$(pwd)
+rm -rf $SB_BUILD_ROOT
+cd dtc-1.7.2
+make DESTDIR=$SB_BUILD_ROOT PREFIX=/Users/mfmc6743/quick-start/rtems/7 WARNINGS= install
+cd ${build_top}
+]]></Install>
+			</Package>
+		</BuildSet>
+	</BuildSet>
+</RTEMSSourceBuilderReport>
